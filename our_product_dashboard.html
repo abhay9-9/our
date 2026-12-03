@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Product Dashboard — Prince Care TM & Audit Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAFB;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --border: #E2E8F0;
+      --border-subtle: #F1F5F9;
+
+      --emerald-bg: #ECFDF5;
+      --emerald-fg: #047857;
+      --emerald-bd: #A7F3D0;
+
+      --amber-bg: #FFFBEB;
+      --amber-fg: #B45309;
+      --amber-bd: #FDE68A;
+
+      --rose-bg: #FFF1F2;
+      --rose-fg: #BE123C;
+      --rose-bd: #FECDD3;
+
+      --blue-bg: #EFF6FF;
+      --blue-fg: #1D4ED8;
+      --blue-bd: #BFDBFE;
+
+      --purple-bg: #F5F3FF;
+      --purple-fg: #6D28D9;
+      --purple-bd: #DDD6FE;
+
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Frosted Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-copy h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-copy p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-soft); border-color: #CBD5E1; }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: #1E293B; border-color: #1E293B; }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-muted);
+    }
+    .btn-ghost:hover { background: var(--surface-soft); color: var(--ink); }
+
+    /* Container */
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px 28px 64px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-xs);
+    }
+    .kpi-card:hover {
+      border-color: #94A3B8;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.active {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink), var(--shadow-sm);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .kpi-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .kpi-num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Main Table Card */
+    .data-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+    .toolbar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .count-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--ink); }
+    select.sel {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+      outline: none;
+    }
+    select.sel:focus { border-color: var(--ink); }
+
+    /* Table */
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: #F8FAFC;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+    thead th.sortable { cursor: pointer; }
+    thead th.sortable:hover { color: var(--ink); }
+    thead th.verify-col {
+      background: #EFF6FF;
+      color: #1E40AF;
+      border-left: 2px solid #BFDBFE;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.1s ease;
+      cursor: pointer;
+    }
+    tbody tr:hover { background: #F8FAFC; }
+    tbody td {
+      padding: 12px 13px;
+      vertical-align: top;
+    }
+    td.verify-cell {
+      background: #FAFDFE;
+      border-left: 2px solid #E0E7FF;
+      min-width: 280px;
+    }
+    .td-row {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      width: 56px;
+    }
+    .td-prod {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .td-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .mono-chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .extra-chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--rose-fg);
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-bd);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      text-transform: capitalize;
+    }
+    .p-green  { background: var(--emerald-bg); color: var(--emerald-fg); border-color: var(--emerald-bd); }
+    .p-amber  { background: var(--amber-bg);   color: var(--amber-fg);   border-color: var(--amber-bd); }
+    .p-rose   { background: var(--rose-bg);    color: var(--rose-fg);    border-color: var(--rose-bd); }
+    .p-blue   { background: var(--blue-bg);    color: var(--blue-fg);    border-color: var(--blue-bd); }
+    .p-purple { background: var(--purple-bg);  color: var(--purple-fg);  border-color: var(--purple-bd); }
+    .p-gray   { background: #F1F5F9; color: var(--ink-secondary); border-color: var(--border); }
+
+    .flag-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+    .flag-mistake  { background: var(--rose-bg);    color: var(--rose-fg);    border: 1px solid var(--rose-bd); }
+    .flag-found_tm { background: var(--purple-bg);  color: var(--purple-fg);  border: 1px solid var(--purple-bd); }
+    .flag-review   { background: var(--amber-bg);   color: var(--amber-fg);   border: 1px solid var(--amber-bd); }
+    .flag-ok       { background: var(--emerald-bg); color: var(--emerald-fg); border: 1px solid var(--emerald-bd); }
+
+    .note-text {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .links-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue-fg);
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-bd);
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.12s ease;
+    }
+    .link-chip:hover { background: #DBEAFE; border-color: #93C5FD; }
+    .dash { color: #CBD5E1; }
+
+    .orig-col { display: none; }
+    table.show-all .orig-col { display: table-cell; }
+
+    .empty-box {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    /* Slide-over Detail Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: 500px;
+      max-width: 94vw;
+      background: var(--surface);
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-head h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .drawer-head p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .icon-close {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .icon-close:hover { background: var(--surface-soft); }
+    .drawer-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .audit-banner {
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+    .ab-mistake  { background: var(--rose-bg);    color: var(--rose-fg);    border-color: var(--rose-bd); }
+    .ab-found_tm { background: var(--purple-bg);  color: var(--purple-fg);  border-color: var(--purple-bd); }
+    .ab-review   { background: var(--amber-bg);   color: var(--amber-fg);   border-color: var(--amber-bd); }
+    .ab-ok       { background: var(--emerald-bg); color: var(--emerald-fg); border-color: var(--emerald-bd); }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .d-item {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 9px;
+    }
+    .d-item.span-2 { grid-column: 1 / -1; }
+    .d-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .d-val {
+      font-size: 13px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .drawer-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .navbar-inner, .container { padding-left: 16px; padding-right: 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-icon">OP</div>
+        <div class="brand-copy">
+          <h1>Our Product Dashboard</h1>
+          <p>Prince Care Pharma (Our Brand Portfolio) &middot; 34 Products &middot; Original Sheet Untouched + Side-by-Side Verification</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn" id="toggleColsBtn" type="button">Show All Original Columns</button>
+        <button class="btn btn-primary" id="exportCsvBtn" type="button">Export Review CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="data-shell">
+      <div class="toolbar">
+        <div class="tabs-row">
+          <div class="segmented" id="tabGroup">
+            <button class="seg-btn active" type="button" data-tab="all" id="tab-all">All (34)</button>
+            <button class="seg-btn" type="button" data-tab="mistakes" id="tab-mistakes">Mistakes to Fix</button>
+            <button class="seg-btn" type="button" data-tab="found_tm" id="tab-found_tm">Found Missing TM</button>
+            <button class="seg-btn" type="button" data-tab="registered" id="tab-registered">Registered / Accepted</button>
+            <button class="seg-btn" type="button" data-tab="no_app" id="tab-no_app">Missing App No</button>
+          </div>
+          <span class="count-text" id="resultCount">Showing 34 of 34</span>
+        </div>
+
+        <div class="filters-row">
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="searchInput" placeholder="Search product, Brand2, App No, remark, or verification note..." />
+          </div>
+          <select class="sel" id="licFilter">
+            <option value="all">All Licenses</option>
+            <option value="Ayurvedic">Ayurvedic</option>
+            <option value="Cosmetic">Cosmetic</option>
+            <option value="Food">Food</option>
+            <option value="Surgical">Surgical</option>
+          </select>
+          <select class="sel" id="groupFilter">
+            <option value="all">All Groups (A–D)</option>
+            <option value="A">Group A</option>
+            <option value="B">Group B</option>
+            <option value="C">Group C</option>
+            <option value="D">Group D</option>
+          </select>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="mainTable">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="excel_row" style="text-align:center;">Row</th>
+              <th class="sortable" data-sort="product">Product (Original)</th>
+              <th class="orig-col">Prod Group</th>
+              <th class="orig-col">Variant</th>
+              <th class="orig-col">Group</th>
+              <th class="sortable" data-sort="brand2">Brand2 (Original)</th>
+              <th class="orig-col">Reg - TM</th>
+              <th>Lic</th>
+              <th class="sortable" data-sort="app_no">App No (Original)</th>
+              <th class="sortable" data-sort="remark">Remark (Original)</th>
+              <th class="orig-col">extra</th>
+              <th class="verify-col">Verification / Mistakes to Review</th>
+              <th class="verify-col">Source Links</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div class="empty-box" id="emptyState" style="display:none;">
+          No products match your current filter. Click <strong>Reset</strong> to view all 34 products.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 id="dTitle">Product</h2>
+        <p id="dSub">Row Details</p>
+      </div>
+      <button class="icon-close" id="closeDrawerBtn" type="button" title="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <script>
+    const RECORDS = [{"sr": 1, "excel_row": 2, "product": "Baby Care Rub 10ml", "prod_group": "Baby RUB", "variant": "10 ml", "brand": "Our", "group": "C", "brand2": "Baby Care Rub", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "5955839", "remark": "objected", "extra": "", "flag": "review", "verify_note": "App No #5955839 indexed publicly (RegisterKaro); active official Prince Care product. Check hearing/reply status on IP India OTP.", "links": [{"label": "Prince Care Product", "url": "https://www.princecareindia.com/products/baby-care-rub"}, {"label": "RegisterKaro Ref.", "url": "https://www.registerkaro.in/trademark-search/aarica-care-8002285"}]}, {"sr": 2, "excel_row": 3, "product": "BCF01 Bhavnagari LX Churna 5gm", "prod_group": "Laxative", "variant": "5 g", "brand": "Our", "group": "A", "brand2": "Bhavnagari", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "2052247", "remark": "registered", "extra": "", "flag": "ok", "verify_note": "Part of Prince Care's 2010 filing batch (#2052245 confirmed Prince Care Pharma). Verify 10-yr renewal status on IP India OTP.", "links": [{"label": "Prince Care Laxative", "url": "https://www.princecareindia.com/products/laxative-powder"}, {"label": "IndiaFilings Batch Ref.", "url": "https://www.indiafilings.com/search/care-tm-2052245"}]}, {"sr": 3, "excel_row": 4, "product": "Care & Cool Lavender 150g", "prod_group": "Prickly Heat", "variant": "150 g", "brand": "Our", "group": "B", "brand2": "Care and Cool", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "5955840/2052249", "remark": "registered", "extra": "", "flag": "mistake", "verify_note": "FORMATTING + DUPLICATE: Two App Nos merged in one cell (5955840/2052249); also duplicated in Row 26. Split App Nos and confirm active status of both on IP India.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 4, "excel_row": 5, "product": "Care Drop (Blister) Honey Lemon 12x2", "prod_group": "Lozenges", "variant": "12 Tabs", "brand": "Our", "group": "C", "brand2": "Care Drop", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "7012139", "remark": "", "extra": "", "flag": "mistake", "verify_note": "MISSING REMARK: Add live IP India status for #7012139 (recent filing). Active Prince Care product (grouped with Care Tabs).", "links": [{"label": "Prince Care Lozenges", "url": "https://www.princecareindia.com/products/medicated-throat-lozenges"}]}, {"sr": 5, "excel_row": 6, "product": "Care Rub - 10 ml", "prod_group": "RUB", "variant": "10 ml", "brand": "Our", "group": "C", "brand2": "Care Rub", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "5955841", "remark": "", "extra": "", "flag": "mistake", "verify_note": "MISSING REMARK: Add live IP India status for #5955841 (same 2023 batch as #5955839/#5955840). Active on IndiaMART.", "links": [{"label": "Prince Care IndiaMART", "url": "https://www.indiamart.com/prince-care-pharma/vaporizing-rub.html"}]}, {"sr": 6, "excel_row": 7, "product": "FCF01 FV Moisturizing Cream 8ml 1X48", "prod_group": "Winter", "variant": "FVMC 8 ml", "brand": "Our", "group": "D", "brand2": "Flower Valley", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "5931590", "remark": "registered", "extra": "", "flag": "review", "verify_note": "Confirmed in Prince Care catalog & IndiaMART. Verify #5931590 class & whether Moisturizing Cream uses Ayurvedic or Cosmetic license.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}, {"label": "IndiaMART Profile", "url": "https://www.indiamart.com/prince-care-pharma/profile.html"}]}, {"sr": 7, "excel_row": 8, "product": "DRF01 Giant Dragon Balm 10gm", "prod_group": "Balm Group", "variant": "10 g", "brand": "Our", "group": "C", "brand2": "Giant Dragon", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "772774", "remark": "registered", "extra": "", "flag": "ok", "verify_note": "VERIFIED OPEN TM: Giant Dragon Device App ID #772774 filed 26-Sep-1997 (CharteredONE). Verify latest 10-yr renewal on IP India.", "links": [{"label": "CharteredONE #772774", "url": "https://trademark.charteredone.com/giant-dragon-device"}, {"label": "Prince Care Balm Page", "url": "https://www.princecareindia.com/products/pain-relieving-balm-yellow"}]}, {"sr": 8, "excel_row": 9, "product": "GCF01 Glucogain-C Orange 100gm", "prod_group": "C Glucose", "variant": "100  g", "brand": "Our", "group": "B", "brand2": "Glucogain", "reg_tm": "Yes", "lic": "Food", "app_no": "2099091", "remark": "", "extra": "", "flag": "mistake", "verify_note": "MISSING REMARK + LEGAL FLAG: Wipro Enterprises vs. Prince Care Pharma dispute (Jan 2025) involves GLUCOGAIN; verify live status of #2099091 (note #1017465 PRINCE CARE GLUCOSE-D Objected in Cl. 30). Variant has double space ('100  g').", "links": [{"label": "Indian Kanoon Case", "url": "https://indiankanoon.org/doc/176867991/"}, {"label": "CompanyVakil #1017465", "url": "https://www.companyvakil.com/trademarksearch/PRINCE-CARE-GLUCOSE-D/1017465"}]}, {"sr": 9, "excel_row": 10, "product": "Hajmi (Pillow) Mix 2g (250 Tab) Jar", "prod_group": "Supplico", "variant": "Supplico", "brand": "Our", "group": "C", "brand2": "Hajmi", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "2027281", "remark": "refused", "extra": "", "flag": "review", "verify_note": "Marked 'refused' by you; confirm on IP India whether a fresh application or device-mark re-filing is planned.", "links": [{"label": "IP India Public Search", "url": "https://tmrsearch.ipindia.gov.in/tmrpublicsearch/"}]}, {"sr": 10, "excel_row": 11, "product": "Immuno Syrup 200ml", "prod_group": "Immuno", "variant": "200 ml", "brand": "Our", "group": "A", "brand2": "Immuno Syrup", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "4742330", "remark": "refused", "extra": "", "flag": "review", "verify_note": "Marked 'refused' (descriptive term). Consider re-filing with a distinctive brand prefix if still sold.", "links": [{"label": "IP India Public Search", "url": "https://tmrsearch.ipindia.gov.in/tmrpublicsearch/"}]}, {"sr": 11, "excel_row": 12, "product": "Keshambar Hair Oil 100ml", "prod_group": "Hair Oil", "variant": "100 ml", "brand": "Our", "group": "A", "brand2": "Keshamber", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "5931591", "remark": "accepted", "extra": "", "flag": "mistake", "verify_note": "SPELLING MISMATCH: Product says 'Keshambar' vs. Brand2 & website 'Keshamber'. Status 'accepted' — check if Registration Certificate is now issued.", "links": [{"label": "Prince Care Keshamber", "url": "https://www.princecareindia.com/products/keshamber-hair-oil"}]}, {"sr": 12, "excel_row": 13, "product": "No Buzz Herbal Spray 100ml", "prod_group": "No Buzz Spray", "variant": "100 ml", "brand": "Our", "group": "A", "brand2": "No Buzz", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "5931592", "flag": "mistake", "verify_note": "COLUMN MISTAKE: App No 5931592 was typed into the 'extra' column instead of 'App No', and Remark is blank. Move 5931592 to App No and add live IP India status.", "links": [{"label": "Prince Care Website", "url": "https://www.princecareindia.com/products/keshamber-hair-oil"}, {"label": "IndiaMART Profile", "url": "https://www.indiamart.com/prince-care-pharma/profile.html"}]}, {"sr": 13, "excel_row": 14, "product": "Pain Care Balm 8ml", "prod_group": "Balm Group", "variant": "8 ml", "brand": "Our", "group": "C", "brand2": "Pain Care", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "6095061", "remark": "", "extra": "", "flag": "mistake", "verify_note": "MISSING REMARK: Add live IP India status for #6095061. Confirmed active on IndiaMART & Prince Care catalog.", "links": [{"label": "IndiaMART Profile", "url": "https://www.indiamart.com/prince-care-pharma/profile.html"}]}, {"sr": 14, "excel_row": 15, "product": "PC Inhaler cum Roll On", "prod_group": "ICR", "variant": "ICR", "brand": "Our", "group": "C", "brand2": "Prince Care ICR", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "6095062", "remark": "", "extra": "", "flag": "mistake", "verify_note": "MISSING REMARK: Add live IP India status for #6095062. Confirmed active on IndiaMART & Prince Care catalog.", "links": [{"label": "IndiaMART Profile", "url": "https://www.indiamart.com/prince-care-pharma/profile.html"}]}, {"sr": 15, "excel_row": 16, "product": "INF01 P.C.Inhaler(K)1x24", "prod_group": "Inhaler", "variant": "KC", "brand": "Our", "group": "C", "brand2": "Prince Care Inh", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "5931895", "remark": "registered", "extra": "", "flag": "ok", "verify_note": "Confirmed active in Prince Care catalog & IndiaMART. Verify certificate & renewal date on IP India.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 16, "excel_row": 17, "product": "GWF02 Prince Gripe Water 150ml", "prod_group": "Gripe Water", "variant": "150 ml", "brand": "Our", "group": "A", "brand2": "Prince GW", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "6123062", "remark": "registered", "extra": "", "flag": "ok", "verify_note": "Confirmed active on Prince Care official website. Verify certificate & class details on IP India.", "links": [{"label": "Prince Care Gripe Water", "url": "https://www.princecareindia.com/products/gripe-water"}]}, {"sr": 17, "excel_row": 18, "product": "Smiley Lip Balm 10gm (Cross Spout)", "prod_group": "Tubes Winter", "variant": "Lip 10 g", "brand": "Our", "group": "D", "brand2": "Smiley", "reg_tm": "Yes", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "mistake", "verify_note": "MISSING APP NO & REMARK: Reg - TM says 'Yes' but App No & Remark are blank. Official site confirms Lip Balm is under Ayurvedic license.", "links": [{"label": "Prince Care Smiley", "url": "https://www.princecareindia.com/products/smiley-lip-balm"}]}, {"sr": 18, "excel_row": 19, "product": "Smiley Lip Guard 10gm (Cross Spout)", "prod_group": "Tubes Winter", "variant": "Lip 10 g", "brand": "Our", "group": "D", "brand2": "Smiley", "reg_tm": "Yes", "lic": "Cosmetic", "app_no": "", "remark": "", "extra": "", "flag": "mistake", "verify_note": "MISSING APP NO & REMARK: Reg - TM says 'Yes' but App No & Remark are blank. Official site confirms Lip Guard is under Cosmetic license.", "links": [{"label": "Prince Care Smiley", "url": "https://www.princecareindia.com/products/smiley-lip-balm"}]}, {"sr": 19, "excel_row": 20, "product": "Vim Z - 500g Jar", "prod_group": "VIMZ", "variant": "500 g", "brand": "Our", "group": "B", "brand2": "Vim Z", "reg_tm": "Yes", "lic": "Food", "app_no": "3266642", "remark": "abandoned", "extra": "", "flag": "review", "verify_note": "Marked 'abandoned'; active in Prince Care catalog. Confirm if a fresh Class 30/32 filing is needed.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 20, "excel_row": 24, "product": "BBF01 Bhavnagari Pain Balm 10gm", "prod_group": "Balm Group", "variant": "10 g", "brand": "Our", "group": "C", "brand2": "Bhavnagari", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Shares 'Bhavnagari' brand with Row 3 (#2052247). Check if #2052247 goods description covers Pain Balm or if a separate Class 5 filing is needed.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 21, "excel_row": 25, "product": "Care Tab 2.5g Multi (12x20) Blister Box", "prod_group": "Lozenges", "variant": "12 Tabs", "brand": "Our", "group": "C", "brand2": "Care Tabs", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Confirmed on Prince Care's official Care Drop / Care Tabs page. Check if covered under #7012139 or needs separate filing.", "links": [{"label": "Prince Care Lozenges", "url": "https://www.princecareindia.com/products/medicated-throat-lozenges"}]}, {"sr": 22, "excel_row": 26, "product": "Care&Cool Lavender 150gm", "prod_group": "Prickly Heat", "variant": "150 g", "brand": "Our", "group": "B", "brand2": "Care WPJ", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "mistake", "verify_note": "TWO MISTAKES: (1) Brand2 is wrongly set to 'Care WPJ' instead of 'Care and Cool'; (2) Duplicate of Row 4 (5955840/2052249).", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 23, "excel_row": 27, "product": "Koff Care Plus Syrup 100ml", "prod_group": "Cough Syrup", "variant": "100 ml", "brand": "Our", "group": "C", "brand2": "Koff Care Plus", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Active Prince Care Pharma product; no public TM indexed — verify on IP India OTP.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 24, "excel_row": 28, "product": "PC Hand Sanitizer 100ml  EA", "prod_group": "Sanitizer", "variant": "100 ml", "brand": "Our", "group": "A", "brand2": "Prince Care HS", "reg_tm": "", "lic": "Cosmetic", "app_no": "", "remark": "", "extra": "", "flag": "mistake", "verify_note": "SPACING TYPO: Double space before 'EA' in Product name. Active in Prince Care catalog; check if covered under parent PRINCE CARE mark.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 25, "excel_row": 29, "product": "Pudina Zest Soft Gel Cap 1 x 50 Box", "prod_group": "Pudina", "variant": "Strip", "brand": "Our", "group": "C", "brand2": "Pudina Zest", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Active in Prince Care catalog; no public TM indexed — verify on IP India OTP.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 26, "excel_row": 30, "product": "Re- Lax Lemon 5gm (1 x 48)", "prod_group": "Re-Lax", "variant": "48 Pack", "brand": "Our", "group": "B", "brand2": "Relax", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "found_tm", "verify_note": "FOUND MISSING TM: #3473582 (Re Lax With Word A Relaxer Relief Seconds Device Lemon, Class 5, PRINCE CARE PHARMA PVT.LTD., Filed 06-Feb-2017, DoU 12-Aug-2011, Status: Objected). Also extra space in 'Re- Lax'.", "links": [{"label": "CharteredONE #3473582", "url": "https://trademark.charteredone.com/re-lax-with-word-a-relaxer-relief-seconds-device-lemon"}, {"label": "Prince Care Re-Lax", "url": "https://www.princecareindia.com/products/antacid-powder"}]}, {"sr": 27, "excel_row": 31, "product": "SBF01 Suman Lip Balm10gm 1x12 Pouch", "prod_group": "Tubes Winter", "variant": "Lip 10 g", "brand": "Our", "group": "D", "brand2": "Rumon", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "mistake", "verify_note": "BRAND2 MISTAKE: Brand2 is wrongly set to 'Rumon' instead of 'Suman'. Missing space in 'Balm10gm'. Verify TM on IP India OTP.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 28, "excel_row": 32, "product": "SBF02 Suman Lip Balm10gm 1x24 Jar", "prod_group": "Tubes Winter", "variant": "Lip 10 g", "brand": "Our", "group": "D", "brand2": "Suman", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "mistake", "verify_note": "SPACING TYPO: Missing space in 'Balm10gm'; confirmed in Prince Care catalog. Verify TM on IP India OTP.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 29, "excel_row": 33, "product": "SLF02 Suman Lip Guard 1x12 Pouch", "prod_group": "Tubes Winter", "variant": "Lip 10 g", "brand": "Our", "group": "D", "brand2": "Suman", "reg_tm": "", "lic": "Cosmetic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Confirmed in Prince Care catalog (Cosmetic). Verify Class 3 TM on IP India OTP (unrelated 'Suman' marks exist in Class 3/25/30).", "links": [{"label": "CharteredONE Suman Ref.", "url": "https://trademark.charteredone.com/suman-s-mom"}]}, {"sr": 30, "excel_row": 34, "product": "Prince Vanillin 100ml", "prod_group": "Winter", "variant": "Van 100 ml", "brand": "Our", "group": "D", "brand2": "Vanillin", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Active Prince Care winter range; check if covered under 'Prince' parent TM & verify Ayurvedic vs. Cosmetic license.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 31, "excel_row": 35, "product": "VCF01 Prince Vanillin Classic 25ml", "prod_group": "Winter", "variant": "Van C 25 ml", "brand": "Our", "group": "D", "brand2": "Vanillin Classic", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Same Prince Vanillin line as Row 34; verify parent TM coverage on IP India OTP.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}, {"sr": 32, "excel_row": 36, "product": "EPF01 W.P.Jelly Ecopack 20gm", "prod_group": "Winter", "variant": "WPJ 20 g", "brand": "Our", "group": "D", "brand2": "WP Jelly", "reg_tm": "", "lic": "Cosmetic", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Generic descriptive product name (White Petroleum Jelly); check if marketed under Prince Care parent TM.", "links": [{"label": "Prince Care Website", "url": "https://www.princecareindia.com/products/smiley-lip-balm"}]}, {"sr": 33, "excel_row": 37, "product": "Zap It Regular", "prod_group": "ZAP-It", "variant": "100 Box", "brand": "Our", "group": "A", "brand2": "Zapit", "reg_tm": "", "lic": "Surgical", "app_no": "", "remark": "", "extra": "", "flag": "review", "verify_note": "Only 'Surgical' license row in sheet. Note 'Zap It' appears in CharteredONE directory (Bansal Sales Corporation) — verify Class 5/10 conflict on IP India OTP.", "links": [{"label": "CharteredONE Dir. Ref.", "url": "https://trademark.charteredone.com/tanvi-skin-cream"}]}, {"sr": 34, "excel_row": 38, "product": "Zap-it Belladonna Plaster 1x100", "prod_group": "ZAP-It", "variant": "100 Box", "brand": "Our", "group": "A", "brand2": "Zapit", "reg_tm": "", "lic": "Ayurvedic", "app_no": "", "remark": "", "extra": "", "flag": "mistake", "verify_note": "SPELLING INCONSISTENCY: 'Zap-it' vs 'Zap It' (Row 37). Confirmed in Prince Care catalog (1 x 10 Plaster / Box); verify Class 5 TM on IP India OTP.", "links": [{"label": "Prince Care Catalog PDF", "url": "https://www.princecareindia.com/assets/downloads/Princecareindia-Product-Cataloge-2020.pdf"}]}];
+
+    const state = {
+      tab: 'all',
+      search: '',
+      lic: 'all',
+      group: 'all',
+      showAllCols: false,
+      sortKey: 'excel_row',
+      sortDir: 1
+    };
+
+    function esc(v) {
+      if (v === null || v === undefined) return '';
+      return String(v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function remarkPill(rem) {
+      if (!rem) return '<span class="dash">&mdash;</span>';
+      const low = rem.toLowerCase();
+      let cls = 'p-gray';
+      if (low === 'registered' || low === 'accepted') cls = 'p-green';
+      else if (low === 'objected') cls = 'p-amber';
+      else if (low === 'refused' || low === 'abandoned') cls = 'p-rose';
+      return '<span class="pill ' + cls + '">' + esc(rem) + '</span>';
+    }
+
+    function flagLabel(f) {
+      if (f === 'mistake') return 'Mistake / Fix Needed';
+      if (f === 'found_tm') return 'Found Missing TM';
+      if (f === 'ok') return 'Verified / Check Renewal';
+      return 'Verify on IP India';
+    }
+
+    function renderKPIs() {
+      const total = RECORDS.length;
+      const mistakes = RECORDS.filter(r => r.flag === 'mistake').length;
+      const foundTm = RECORDS.filter(r => r.flag === 'found_tm').length;
+      const regCount = RECORDS.filter(r => {
+        const rm = r.remark.toLowerCase();
+        return rm === 'registered' || rm === 'accepted';
+      }).length;
+      const noApp = RECORDS.filter(r => !r.app_no).length;
+
+      document.getElementById('tab-all').textContent = 'All (' + total + ')';
+      document.getElementById('tab-mistakes').textContent = 'Mistakes to Fix (' + mistakes + ')';
+      document.getElementById('tab-found_tm').textContent = 'Found Missing TM (' + foundTm + ')';
+      document.getElementById('tab-registered').textContent = 'Registered / Accepted (' + regCount + ')';
+      document.getElementById('tab-no_app').textContent = 'Missing App No (' + noApp + ')';
+
+      const cards = [
+        { id: 'all', label: 'Total Our Products', val: total, sub: 'Original Workout 2.xlsx untouched', dot: '#0F172A' },
+        { id: 'mistakes', label: 'Mistakes / Fixes', val: mistakes, sub: 'Wrong col, Brand2, dupes, typos', dot: '#E11D48' },
+        { id: 'found_tm', label: 'Found Missing TM', val: foundTm, sub: 'Re-Lax #3473582 discovered', dot: '#7C3AED' },
+        { id: 'registered', label: 'Registered / Accepted', val: regCount, sub: 'From your manual remarks', dot: '#059669' },
+        { id: 'no_app', label: 'Missing App No', val: noApp, sub: 'Includes No Buzz in extra col', dot: '#D97706' }
+      ];
+
+      const grid = document.getElementById('kpiGrid');
+      grid.innerHTML = cards.map(c =>
+        '<div class="kpi-card' + (state.tab === c.id ? ' active' : '') + '" data-kpi="' + c.id + '">' +
+          '<div class="kpi-top"><span class="kpi-label">' + c.label + '</span><span class="kpi-dot" style="background:' + c.dot + ';"></span></div>' +
+          '<div class="kpi-num">' + c.val + '</div>' +
+          '<div class="kpi-sub">' + c.sub + '</div>' +
+        '</div>'
+      ).join('');
+
+      grid.querySelectorAll('.kpi-card').forEach(el => {
+        el.addEventListener('click', () => setTab(el.dataset.kpi));
+      });
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      const rows = RECORDS.filter(r => {
+        if (state.tab === 'mistakes' && r.flag !== 'mistake') return false;
+        if (state.tab === 'found_tm' && r.flag !== 'found_tm') return false;
+        if (state.tab === 'registered') {
+          const rm = r.remark.toLowerCase();
+          if (rm !== 'registered' && rm !== 'accepted') return false;
+        }
+        if (state.tab === 'no_app' && r.app_no) return false;
+
+        if (state.lic !== 'all' && r.lic !== state.lic) return false;
+        if (state.group !== 'all' && r.group !== state.group) return false;
+
+        if (q) {
+          const hay = [
+            r.excel_row, r.product, r.prod_group, r.variant, r.brand2,
+            r.reg_tm, r.lic, r.app_no, r.remark, r.extra, r.verify_note
+          ].join(' ').toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      const k = state.sortKey;
+      const d = state.sortDir;
+      rows.sort((a, b) => {
+        if (k === 'excel_row') return (a.excel_row - b.excel_row) * d;
+        return String(a[k] || '').localeCompare(String(b[k] || '')) * d;
+      });
+      return rows;
+    }
+
+    function renderTable() {
+      const rows = getFiltered();
+      document.getElementById('resultCount').textContent = 'Showing ' + rows.length + ' of ' + RECORDS.length;
+      const tbody = document.getElementById('tableBody');
+      const empty = document.getElementById('emptyState');
+
+      if (!rows.length) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      tbody.innerHTML = rows.map(r => {
+        const appCell = r.app_no
+          ? '<span class="mono-chip">' + esc(r.app_no) + '</span>'
+          : (r.extra ? '<span class="extra-chip" title="Found in extra column!">In extra: ' + esc(r.extra) + '</span>' : '<span class="dash">&mdash;</span>');
+
+        const linksHtml = (r.links && r.links.length)
+          ? '<div class="links-stack">' + r.links.map(l =>
+              '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' &#8599;</a>'
+            ).join('') + '</div>'
+          : '<span class="dash">&mdash;</span>';
+
+        return '<tr data-row="' + r.excel_row + '">' +
+          '<td class="td-row">' + r.excel_row + '</td>' +
+          '<td><div class="td-prod">' + esc(r.product) + '</div><div class="td-meta">' + esc(r.prod_group) + ' &middot; ' + esc(r.variant) + '</div></td>' +
+          '<td class="orig-col">' + esc(r.prod_group) + '</td>' +
+          '<td class="orig-col">' + esc(r.variant) + '</td>' +
+          '<td class="orig-col" style="text-align:center;">' + esc(r.group) + '</td>' +
+          '<td><strong>' + esc(r.brand2) + '</strong></td>' +
+          '<td class="orig-col">' + (r.reg_tm ? esc(r.reg_tm) : '<span class="dash">&mdash;</span>') + '</td>' +
+          '<td><span class="pill p-gray">' + esc(r.lic) + '</span></td>' +
+          '<td>' + appCell + '</td>' +
+          '<td>' + remarkPill(r.remark) + '</td>' +
+          '<td class="orig-col">' + (r.extra ? '<span class="extra-chip">' + esc(r.extra) + '</span>' : '<span class="dash">&mdash;</span>') + '</td>' +
+          '<td class="verify-cell">' +
+            '<span class="flag-tag flag-' + r.flag + '">' + flagLabel(r.flag) + '</span>' +
+            '<div class="note-text">' + esc(r.verify_note) + '</div>' +
+          '</td>' +
+          '<td class="verify-cell" style="min-width:190px;">' + linksHtml + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function openDrawer(excelRow) {
+      const r = RECORDS.find(x => x.excel_row === excelRow);
+      if (!r) return;
+
+      document.getElementById('dTitle').textContent = r.product;
+      document.getElementById('dSub').textContent = 'Excel Row ' + r.excel_row + ' · Brand2: ' + r.brand2 + ' · ' + r.lic;
+
+      const fields = [
+        { label: 'Excel Row', val: String(r.excel_row) },
+        { label: 'Prod Group', val: esc(r.prod_group) || '—' },
+        { label: 'Variant', val: esc(r.variant) || '—' },
+        { label: 'Group', val: esc(r.group) || '—' },
+        { label: 'Brand (Original)', val: esc(r.brand) || '—' },
+        { label: 'Brand2 (Original)', val: '<strong>' + (esc(r.brand2) || '—') + '</strong>' },
+        { label: 'Reg - TM (Original)', val: esc(r.reg_tm) || '—' },
+        { label: 'License (Original)', val: esc(r.lic) || '—' },
+        { label: 'App No (Original)', val: r.app_no ? '<span class="mono-chip">' + esc(r.app_no) + '</span>' : '—' },
+        { label: 'Remark (Original)', val: remarkPill(r.remark) },
+        { label: 'extra Column (Original)', val: r.extra ? '<span class="extra-chip">' + esc(r.extra) + '</span>' : '—', span: true },
+        { label: 'Source Links (' + r.links.length + ')', val: '<div class="links-stack">' + r.links.map(l => '<a class="link-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' &#8599;</a>').join('') + '</div>', span: true }
+      ];
+
+      document.getElementById('drawerBody').innerHTML =
+        '<div class="audit-banner ab-' + r.flag + '"><strong>' + flagLabel(r.flag) + '</strong><br/>' + esc(r.verify_note) + '</div>' +
+        '<div class="detail-grid">' +
+          fields.map(f =>
+            '<div class="d-item' + (f.span ? ' span-2' : '') + '">' +
+              '<div class="d-lbl">' + f.label + '</div>' +
+              '<div class="d-val">' + f.val + '</div>' +
+            '</div>'
+          ).join('') +
+        '</div>';
+
+      let foot = '';
+      if (r.links.length > 1) {
+        foot += '<button class="btn btn-primary" type="button" id="openAllBtn">Open All ' + r.links.length + ' Links &#8599;</button>';
+      } else if (r.links.length === 1) {
+        foot += '<a class="btn btn-primary" href="' + esc(r.links[0].url) + '" target="_blank" rel="noopener noreferrer">Open Source &#8599;</a>';
+      }
+      foot += '<a class="btn" href="https://tmrsearch.ipindia.gov.in/tmrpublicsearch/" target="_blank" rel="noopener noreferrer">Open IP India Search &#8599;</a>';
+      const copyVal = r.app_no || r.extra;
+      if (copyVal) {
+        foot += '<button class="btn" type="button" id="copyAppBtn">Copy App No</button>';
+      }
+      document.getElementById('drawerFoot').innerHTML = foot;
+
+      const openAllBtn = document.getElementById('openAllBtn');
+      if (openAllBtn) {
+        openAllBtn.addEventListener('click', () => {
+          r.links.forEach(l => window.open(l.url, '_blank', 'noopener,noreferrer'));
+        });
+      }
+      const copyBtn = document.getElementById('copyAppBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(copyVal).then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy App No'; }, 1200);
+          });
+        });
+      }
+
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      document.querySelectorAll('#tabGroup .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === t);
+      });
+      renderKPIs();
+      renderTable();
+    }
+
+    function exportCSV() {
+      const rows = getFiltered();
+      const cols = [
+        ['Excel Row', 'excel_row'], ['Product', 'product'], ['Prod Group', 'prod_group'],
+        ['Variant', 'variant'], ['Brand', 'brand'], ['Group', 'group'], ['Brand2', 'brand2'],
+        ['Reg - TM', 'reg_tm'], ['Lic', 'lic'], ['App No', 'app_no'], ['Remark', 'remark'],
+        ['extra', 'extra'], ['Verification / Mistakes to Review', 'verify_note'], ['Source URLs', 'links']
+      ];
+      const NL = String.fromCharCode(10);
+      const lines = [
+        cols.map(c => '"' + c[0] + '"').join(','),
+        ...rows.map(r => cols.map(c => {
+          const val = c[1] === 'links' ? r.links.map(l => l.url).join(' | ') : (r[c[1]] || '');
+          return '"' + String(val).replace(/"/g, '""') + '"';
+        }).join(','))
+      ];
+      const blob = new Blob([lines.join(NL)], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Our_Product_Dashboard_Review_' + rows.length + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event bindings
+    document.getElementById('tabGroup').addEventListener('click', e => {
+      const btn = e.target.closest('.seg-btn');
+      if (btn) setTab(btn.dataset.tab);
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderTable();
+    });
+    document.getElementById('licFilter').addEventListener('change', e => {
+      state.lic = e.target.value;
+      renderTable();
+    });
+    document.getElementById('groupFilter').addEventListener('change', e => {
+      state.group = e.target.value;
+      renderTable();
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.tab = 'all';
+      state.search = '';
+      state.lic = 'all';
+      state.group = 'all';
+      state.sortKey = 'excel_row';
+      state.sortDir = 1;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('licFilter').value = 'all';
+      document.getElementById('groupFilter').value = 'all';
+      setTab('all');
+    });
+    document.getElementById('toggleColsBtn').addEventListener('click', () => {
+      state.showAllCols = !state.showAllCols;
+      document.getElementById('mainTable').classList.toggle('show-all', state.showAllCols);
+      document.getElementById('toggleColsBtn').textContent = state.showAllCols ? 'Compact View' : 'Show All Original Columns';
+    });
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+    document.getElementById('tableBody').addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      const tr = e.target.closest('tr[data-row]');
+      if (tr) openDrawer(Number(tr.dataset.row));
+    });
+    document.querySelectorAll('thead th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const k = th.dataset.sort;
+        if (state.sortKey === k) state.sortDir *= -1;
+        else { state.sortKey = k; state.sortDir = 1; }
+        renderTable();
+      });
+    });
+    document.getElementById('backdrop').addEventListener('click', closeDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    renderKPIs();
+    renderTable();
+  </script>
+</body>
+</html>
